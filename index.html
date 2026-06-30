@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Until I See You Again</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --rose: #ff4d6d;
+            --rose-dark: #b3003b;
+            --cream: #fff7f8;
+            --text: #4d2433;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: 'Cormorant Garamond', serif;
+            background: linear-gradient(135deg, #fff4f6 0%, #ffe6ec 100%);
+            color: var(--text);
+            overflow: hidden;
+            position: relative;
+        }
+
+        #hearts-container {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .heart {
+            position: absolute;
+            top: -20px;
+            font-size: 1.2rem;
+            color: var(--rose);
+            animation: fall linear forwards;
+            opacity: 0.8;
+            text-shadow: 0 0 8px rgba(255, 77, 109, 0.35);
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translate3d(0, 0, 0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translate3d(var(--drift), 110vh, 0) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 760px;
+            margin: 0 auto;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem 1.5rem;
+            text-align: center;
+        }
+
+        .roses {
+            font-size: 2rem;
+            margin: 1rem 0;
+            letter-spacing: 0.4rem;
+        }
+
+        h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(2.6rem, 6vw, 4.2rem);
+            margin: 0.3rem 0 1.2rem;
+            color: var(--rose-dark);
+            text-shadow: 0 2px 8px rgba(179, 0, 59, 0.12);
+        }
+
+        .countdown {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(90px, 1fr));
+            gap: 1rem;
+            width: 100%;
+            margin: 1rem 0 1.5rem;
+        }
+
+        .box {
+            background: rgba(255, 255, 255, 0.7);
+            border: 1px solid rgba(255, 77, 109, 0.2);
+            border-radius: 18px;
+            padding: 1rem 0.5rem;
+            box-shadow: 0 10px 30px rgba(179, 0, 59, 0.08);
+            backdrop-filter: blur(8px);
+        }
+
+        .box span {
+            display: block;
+            font-size: clamp(1.6rem, 4vw, 2.4rem);
+            font-weight: 600;
+            color: var(--rose-dark);
+        }
+
+        .box p {
+            margin: 0.3rem 0 0;
+            font-size: 0.95rem;
+            letter-spacing: 0.1rem;
+            text-transform: uppercase;
+        }
+
+        .quote {
+            font-size: 1.2rem;
+            max-width: 560px;
+            line-height: 1.6;
+            margin: 0.8rem 0 0;
+        }
+
+        @media (max-width: 620px) {
+            .countdown {
+                grid-template-columns: repeat(2, minmax(90px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div id="hearts-container"></div>
+
+<div class="container">
+    <div class="roses">🌹 ❤ 🌹</div>
+
+    <h1>Until I See You Again</h1>
+
+    <div class="countdown">
+        <div class="box">
+            <span id="days">00</span>
+            <p>Days</p>
+        </div>
+
+        <div class="box">
+            <span id="hours">00</span>
+            <p>Hours</p>
+        </div>
+
+        <div class="box">
+            <span id="minutes">00</span>
+            <p>Minutes</p>
+        </div>
+
+        <div class="box">
+            <span id="seconds">00</span>
+            <p>Seconds</p>
+        </div>
+    </div>
+
+    <p class="quote">
+        Every second brings me one step closer to holding you again.
+    </p>
+
+    <div class="roses">🌹 ❤ 🌹</div>
+</div>
+
+<script>
+    // ===============================
+    // Floating Hearts
+    // ===============================
+
+    const heartsContainer = document.getElementById('hearts-container');
+
+    function createHeart() {
+
+        const heart = document.createElement('div');
+
+        heart.className = 'heart';
+        heart.innerHTML = '❤';
+
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.animationDuration = (Math.random() * 4 + 4) + 's';
+        heart.style.fontSize = (Math.random() * 18 + 10) + 'px';
+        heart.style.setProperty('--drift', (Math.random() * 80 - 40) + 'px');
+
+        heartsContainer.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 8000);
+
+    }
+
+    setInterval(createHeart, 250);
+
+
+    // ===============================
+    // Countdown
+    // ===============================
+
+    // July 9, 2026 at 8:00 AM
+    const targetDate = new Date(2026, 6, 9, 8, 0, 0);
+
+    const daysEl = document.getElementById('days');
+    const hoursEl = document.getElementById('hours');
+    const minutesEl = document.getElementById('minutes');
+    const secondsEl = document.getElementById('seconds');
+
+    function updateCountdown() {
+
+        const now = new Date();
+        const diff = targetDate.getTime() - now.getTime();
+
+        if (diff <= 0) {
+
+            document.querySelector('.container').innerHTML = `
+                <div class="roses">🌹 ❤️ 🌹</div>
+                <h1>Finally Together ❤️</h1>
+                <p class="quote">
+                    The wait is over.
+                </p>
+                <div class="roses">🌹 ❤️ 🌹</div>
+            `;
+
+            return;
+
+        }
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((diff / (1000 * 60)) % 60);
+        const seconds = Math.floor((diff / 1000) % 60);
+
+        daysEl.textContent = days;
+        hoursEl.textContent = String(hours).padStart(2, '0');
+        minutesEl.textContent = String(minutes).padStart(2, '0');
+        secondsEl.textContent = String(seconds).padStart(2, '0');
+
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+</script>
+
+</body>
+</html>
